@@ -223,9 +223,9 @@
             👁️
           </div>
           <div>
-            <h2 id="privacyBannerTitle" class="text-sm font-bold text-slate-900">Unbiased Savings &amp; Instant Update Protection</h2>
+            <h2 id="privacyBannerTitle" class="text-sm font-bold text-slate-900">Transparent Circle Ledger &amp; Instant Update Protection</h2>
             <p id="privacyBannerText" class="text-xs text-slate-600 mt-0.5">
-              There is <strong>no upper limit</strong> on savings—every deposit accumulates automatically with exact timestamps. Peer identities appear as <strong>Member A, Member B, Member C...</strong> to prevent bias.
+              There is <strong>no upper limit</strong> on savings—every deposit accumulates automatically with exact timestamps, and all members can view the full <strong>FUTURE PLANNER'S SACCO</strong> member ledger and balances transparently.
             </p>
           </div>
         </div>
@@ -341,7 +341,7 @@
           <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs flex flex-col">
             <div class="mb-4">
               <h2 class="text-base font-bold text-slate-900">Share of Circle Pool (%)</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Proportional equity ownership (only your name is revealed; peers are anonymized)</p>
+              <p class="text-xs text-slate-500 mt-0.5">Proportional equity ownership across all FUTURE PLANNER'S SACCO members</p>
             </div>
             <div class="relative flex-1 min-h-[260px] flex items-center justify-center">
               <canvas id="poolShareChart"></canvas>
@@ -381,7 +381,7 @@
             <div class="flex flex-wrap items-center gap-2.5">
               <!-- Search Input -->
               <div class="relative flex-1 sm:flex-initial">
-                <input type="text" id="searchInput" oninput="renderContributionsView()" placeholder="Search your name or alias..." class="w-full sm:w-52 pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all" />
+                <input type="text" id="searchInput" oninput="renderContributionsView()" placeholder="Search member name or ID..." class="w-full sm:w-52 pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all" />
                 <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
                 </svg>
@@ -428,7 +428,7 @@
           <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Circle Borrowers</span>
             <div id="kpiActiveBorrowers" class="mt-3 text-2xl font-extrabold text-slate-900">0 Members</div>
-            <p class="mt-1.5 text-xs text-slate-500">Peers anonymized for unbiased tracking</p>
+            <p class="mt-1.5 text-xs text-slate-500">Transparent circle borrower tracking</p>
           </div>
 
           <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
@@ -469,7 +469,7 @@
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <th class="py-3.5 px-4 sm:px-6">Borrower (Anonymized)</th>
+                  <th class="py-3.5 px-4 sm:px-6">Borrower</th>
                   <th class="py-3.5 px-4 text-right">Loan Principal</th>
                   <th class="py-3.5 px-4 text-center">Interest Rate</th>
                   <th class="py-3.5 px-4 text-right">Monthly Interest (5%)</th>
@@ -1066,15 +1066,15 @@
     // =========================================================================
     // CONSTANTS & OFFICIAL 27-MEMBER ROSTER (BLANK LOANS)
     // =========================================================================
-    const STORAGE_KEY_MEMBERS = 'fpc_sacco_members_real_v6';
-    const STORAGE_KEY_LOANS = 'fpc_sacco_loans_real_v6';
-    const STORAGE_KEY_ALERTS = 'fpc_sacco_alerts_real_v6';
-    const STORAGE_KEY_COMPLAINTS = 'fpc_sacco_complaints_real_v6';
-    const STORAGE_KEY_EDIT_LOGS = 'fpc_sacco_deposit_edit_logs_real_v6';
-    const STORAGE_KEY_SESSION = 'fpc_active_session_real_v6';
-    const STORAGE_KEY_SAVED_CREDS = 'fpc_saved_credentials_real_v6';
-    const STORAGE_KEY_DRAFTS = 'fpc_form_drafts_real_v6';
-    const STORAGE_KEY_PREFS = 'fpc_user_prefs_real_v6';
+    const STORAGE_KEY_MEMBERS = 'fpc_sacco_members_real_v7';
+    const STORAGE_KEY_LOANS = 'fpc_sacco_loans_real_v7';
+    const STORAGE_KEY_ALERTS = 'fpc_sacco_alerts_real_v7';
+    const STORAGE_KEY_COMPLAINTS = 'fpc_sacco_complaints_real_v7';
+    const STORAGE_KEY_EDIT_LOGS = 'fpc_sacco_deposit_edit_logs_real_v7';
+    const STORAGE_KEY_SESSION = 'fpc_active_session_real_v7';
+    const STORAGE_KEY_SAVED_CREDS = 'fpc_saved_credentials_real_v7';
+    const STORAGE_KEY_DRAFTS = 'fpc_form_drafts_real_v7';
+    const STORAGE_KEY_PREFS = 'fpc_user_prefs_real_v7';
     const USD_EXCHANGE_RATE = 3700;
     const MONTHLY_INTEREST_RATE = 0.05; // 5% every month
 
@@ -1722,24 +1722,12 @@
       renderAllViews();
     }
 
-    function getAliasLabel(index) {
-      let label = '';
-      let n = index;
-      while (n >= 0) {
-        label = String.fromCharCode((n % 26) + 65) + label;
-        n = Math.floor(n / 26) - 1;
-      }
-      return `Member ${label}`;
-    }
-
     function getAnonymizedRoster() {
-      const isAdmin = currentUser && currentUser.role === 'ADMIN';
       const totalPool = members.reduce((sum, m) => {
         const mTotal = (m.deposits || []).reduce((s, d) => s + Number(d.amount || 0), 0);
         return sum + mTotal;
       }, 0);
 
-      let peerCounter = 0;
       return members.map(m => {
         const deposits = Array.isArray(m.deposits) ? m.deposits : [];
         let running = 0;
@@ -1750,15 +1738,9 @@
 
         const totalPaid = running;
         const isSelf = currentUser && currentUser.role === 'MEMBER' && currentUser.id === m.id;
-        let displayName = '';
-
-        if (isAdmin) {
-          displayName = `${m.name} (${m.id})`;
-        } else if (isSelf) {
-          displayName = `${m.name} (You)`;
-        } else {
-          displayName = getAliasLabel(peerCounter++);
-        }
+        const displayName = isSelf
+          ? `${m.name} (${m.id} • You)`
+          : `${m.name} (${m.id})`;
 
         const lastDepositTime = deposits.length > 0
           ? deposits[deposits.length - 1].timestamp
@@ -1950,11 +1932,11 @@
               <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap">
                 <div class="flex items-center gap-2.5">
                   <div class="w-8 h-8 rounded-full ${member.isSelf ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'} font-bold text-xs flex items-center justify-center shrink-0">
-                    ${member.isSelf ? '★' : member.displayName.replace('Member ', '').slice(0, 2)}
+                    ${member.isSelf ? '★' : member.name.split(' ').map(w => w[0]).join('').slice(0, 2)}
                   </div>
                   <div>
                     <div class="font-bold ${member.isSelf ? 'text-emerald-900' : 'text-slate-900'}">${escapeHtml(member.displayName)}</div>
-                    <div class="text-[11px] text-slate-400">${member.isSelf ? 'Your Verified Account • Unlimited Cap' : 'Anonymized Peer Account'}</div>
+                    <div class="text-[11px] text-slate-400">${member.isSelf ? 'Your Verified Account • Unlimited Cap' : 'Verified FUTURE PLANNER\'S SACCO Member'}</div>
                   </div>
                 </div>
               </td>
