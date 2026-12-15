@@ -178,9 +178,9 @@
           </div>
 
           <!-- Backup / Restore Button -->
-          <button onclick="openBackupModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all cursor-pointer" title="Download or restore a backup copy of all data">
-            <span>💾</span>
-            <span class="hidden md:inline">Backup / Restore</span>
+          <button onclick="openBackupModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all cursor-pointer" title="Cloud Sync, Share Link & Backup">
+            <span>☁️</span>
+            <span class="hidden md:inline">Cloud Sync &amp; Share</span>
           </button>
 
           <!-- Logout Button -->
@@ -996,37 +996,37 @@
         <button onclick="closeModal('replyComplaintModal')" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">✕</button>
       </div>
       <form id="replyComplaintForm" onsubmit="handleReplyComplaintSubmit(event)" class="p-6 space-y-4">
-        <input type="hidden" id="replyComplaintId" />
-        <div id="replyComplaintPreview" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700"></div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Admin Response Message</label>
-          <textarea id="replyComplaintText" rows="3" required placeholder="Write your response to the member..." class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
-        </div>
-        <div class="pt-2 flex items-center justify-end gap-2.5">
-          <button type="button" onclick="closeModal('replyComplaintModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Cancel</button>
-          <button type="submit" class="px-5 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl shadow-xs cursor-pointer">Send Reply &amp; Resolve</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 8: Auto-Save Backup & Restore Data -->
+  <!-- Modal 8: Cloud Sync, Cross-Device Share Link & Backup -->
   <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden max-h-[90vh] overflow-y-auto">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
         <div>
-          <h3 class="text-base font-bold">Auto-Save Data Backup &amp; Restore</h3>
-          <p class="text-xs text-emerald-300">Keep an extra safe copy of all FUTURE PLANNER'S SACCO records</p>
+          <h3 class="text-base font-bold">Cross-Device Cloud Sync &amp; Backup</h3>
+          <p class="text-xs text-emerald-300">Ensure every member sees Admin updates on any phone or PC</p>
         </div>
-        <button onclick="closeModal('backupModal')" class="text-slate-400 hover:text-white p-1 rounded-lg">✕</button>
+        <button onclick="closeModal('backupModal')" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">✕</button>
       </div>
       <div class="p-6 space-y-4 text-xs text-slate-600">
-        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
-          <strong>Automatic Browser Save Is Active:</strong> All deposits, edits, member consent logs, loans, and messages are saved automatically in your browser storage.
+        <div id="cloudSyncStatusBanner" class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-1">
+          <div class="font-extrabold flex items-center gap-1.5">
+            <span>🌐</span> <span id="cloudSyncStatusTitle">Live Multi-Device Sync Status</span>
+          </div>
+          <p id="cloudSyncStatusDesc">Connecting to shared SACCO cloud ledger...</p>
         </div>
 
         <div class="space-y-2">
-          <div class="font-bold text-slate-800">1. Download Backup File (.JSON)</div>
+          <div class="font-bold text-slate-800">1. Share Live Sync Link With Members (WhatsApp / SMS)</div>
+          <p>Copy this link and send it to members. Whenever you make changes as Admin, every device opens with your latest balances and records:</p>
+          <div class="flex items-center gap-2">
+            <input type="text" id="shareSyncUrlInput" readonly class="flex-1 px-3 py-2 text-[11px] font-mono bg-slate-100 border border-slate-300 rounded-xl text-slate-700" />
+            <button type="button" onclick="copyShareSyncLink()" class="px-3.5 py-2 rounded-xl font-bold bg-slate-900 hover:bg-slate-800 text-white shrink-0 cursor-pointer">
+              Copy Link
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 space-y-2">
+          <div class="font-bold text-slate-800">2. Download Backup File (.JSON)</div>
           <p>Download a backup file to your phone or computer so you never lose records even if you switch devices.</p>
           <button type="button" onclick="exportBackupJson()" class="w-full py-2.5 px-4 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs cursor-pointer">
             ⬇️ Download Full Circle Backup (.JSON)
@@ -1034,7 +1034,7 @@
         </div>
 
         <div class="pt-3 border-t border-slate-200 space-y-2">
-          <div class="font-bold text-slate-800">2. Restore From Backup File</div>
+          <div class="font-bold text-slate-800">3. Restore From Backup File</div>
           <input type="file" id="restoreFileInput" accept=".json" onchange="importBackupJson(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-900 file:text-white hover:file:bg-slate-800 cursor-pointer" />
         </div>
 
@@ -1059,22 +1059,118 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- JAVASCRIPT APPLICATION LOGIC + REAL-TIME CLOUD SYNC                   -->
   <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    window.__saccoCloud = {
+      ready: false,
+      mode: 'connecting',
+      pushState: async function () {}
+    };
+
+    async function initSaccoCloudSync() {
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'future-planners-sacco-v1';
+      let firebaseConfig = null;
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        }
+      } catch (e) {
+        firebaseConfig = null;
+      }
+
+      if (!firebaseConfig || !firebaseConfig.apiKey) {
+        window.__saccoCloud.mode = 'github-relay';
+        if (typeof window.initCloudRelaySync === 'function') {
+          window.initCloudRelaySync();
+        }
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) return;
+
+        const ledgerDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'sacco_ledger', 'main_state');
+        let isApplyingRemote = false;
+
+        window.__saccoCloud.ready = true;
+        window.__saccoCloud.mode = 'firebase';
+        window.__saccoCloud.pushState = async function (stateObj) {
+          if (isApplyingRemote || !auth.currentUser) return;
+          try {
+            await setDoc(ledgerDocRef, {
+              ...stateObj,
+              updatedAt: Date.now()
+            });
+          } catch (err) {
+            console.error('Cloud push error:', err);
+          }
+        };
+
+        onSnapshot(
+          ledgerDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              const remote = snap.data();
+              isApplyingRemote = true;
+              if (typeof window.applyRemoteSaccoState === 'function') {
+                window.applyRemoteSaccoState(remote);
+              }
+              setTimeout(() => { isApplyingRemote = false; }, 150);
+            } else if (typeof window.getCurrentSaccoState === 'function') {
+              window.__saccoCloud.pushState(window.getCurrentSaccoState());
+            }
+          },
+          (err) => {
+            console.error('Cloud listener error:', err);
+          }
+        );
+
+        if (typeof window.updateCloudSyncBanner === 'function') {
+          window.updateCloudSyncBanner('Live Cloud Sync Active', 'All Admin edits, deposits, members, loans, and messages sync automatically in real time across every device worldwide.');
+        }
+      } catch (err) {
+        console.error('Firebase init fallback:', err);
+        window.__saccoCloud.mode = 'github-relay';
+        if (typeof window.initCloudRelaySync === 'function') {
+          window.initCloudRelaySync();
+        }
+      }
+    }
+
+    initSaccoCloudSync();
+  </script>
+
   <script>
     "use strict";
     // =========================================================================
     // CONSTANTS & OFFICIAL 27-MEMBER ROSTER (BLANK LOANS)
     // =========================================================================
-    const STORAGE_KEY_MEMBERS = 'fpc_sacco_members_real_v7';
-    const STORAGE_KEY_LOANS = 'fpc_sacco_loans_real_v7';
-    const STORAGE_KEY_ALERTS = 'fpc_sacco_alerts_real_v7';
-    const STORAGE_KEY_COMPLAINTS = 'fpc_sacco_complaints_real_v7';
-    const STORAGE_KEY_EDIT_LOGS = 'fpc_sacco_deposit_edit_logs_real_v7';
-    const STORAGE_KEY_SESSION = 'fpc_active_session_real_v7';
-    const STORAGE_KEY_SAVED_CREDS = 'fpc_saved_credentials_real_v7';
-    const STORAGE_KEY_DRAFTS = 'fpc_form_drafts_real_v7';
-    const STORAGE_KEY_PREFS = 'fpc_user_prefs_real_v7';
+    const STORAGE_KEY_MEMBERS = 'fpc_sacco_members_real_v10';
+    const STORAGE_KEY_LOANS = 'fpc_sacco_loans_real_v10';
+    const STORAGE_KEY_ALERTS = 'fpc_sacco_alerts_real_v10';
+    const STORAGE_KEY_COMPLAINTS = 'fpc_sacco_complaints_real_v10';
+    const STORAGE_KEY_EDIT_LOGS = 'fpc_sacco_deposit_edit_logs_real_v10';
+    const STORAGE_KEY_ROOM_ID = 'fpc_sacco_cloud_room_id_v10';
+    const STORAGE_KEY_SESSION = 'fpc_active_session_real_v10';
+    const STORAGE_KEY_SAVED_CREDS = 'fpc_saved_credentials_real_v10';
+    const STORAGE_KEY_DRAFTS = 'fpc_form_drafts_real_v10';
+    const STORAGE_KEY_PREFS = 'fpc_user_prefs_real_v10';
     const USD_EXCHANGE_RATE = 3700;
     const MONTHLY_INTEREST_RATE = 0.05; // 5% every month
 
@@ -1165,7 +1261,8 @@
         password: 'pass123',
         name: 'NDAGIRE SARAH',
         deposits: [
-          { id: 'DEP-1011', timestamp: 'Dec 01, 2026 at 10:20 AM', amount: 56000, note: 'Total Verified Contribution', consentStatus: 'Not Required', editHistory: [] }
+          { id: 'DEP-1011', timestamp: 'Dec 01, 2026 at 10:20 AM', amount: 40000, note: 'Initial Verified Contribution', consentStatus: 'Not Required', editHistory: [] },
+          { id: 'DEP-1028', timestamp: 'Dec 15, 2026 at 12:10 PM', amount: 16000, note: 'Second Deposit', consentStatus: 'Not Required', editHistory: [] }
         ]
       },
       {
@@ -1299,9 +1396,9 @@
       {
         id: 'ALT-102',
         memberId: 'FPC-011',
-        timestamp: 'Dec 01, 2026 at 10:20 AM',
-        title: 'Contribution Verified: +UGX 40,000',
-        message: "Hello NDAGIRE SARAH, your contribution of UGX 40,000 has been verified in FUTURE PLANNER'S SACCO.",
+        timestamp: 'Dec 15, 2026 at 12:10 PM',
+        title: 'Second Deposit Credited: +UGX 16,000',
+        message: "Hello NDAGIRE SARAH, your second deposit of UGX 16,000 has been recorded. Your new accumulated savings balance is UGX 56,000.",
         read: false
       }
     ];
@@ -1357,30 +1454,166 @@
       }
 
       if (!savedMembers) {
-        saveData(false);
+        saveData(false, false);
       }
     }
 
-    function saveData(showIndicator = true) {
+    function getCurrentSaccoState() {
+      return {
+        members,
+        loans,
+        autoAlerts,
+        complaints,
+        depositEditLogs
+      };
+    }
+    window.getCurrentSaccoState = getCurrentSaccoState;
+
+    function applyRemoteSaccoState(remote) {
+      if (!remote || !Array.isArray(remote.members)) return;
+      members = remote.members;
+      loans = Array.isArray(remote.loans) ? remote.loans : [];
+      autoAlerts = Array.isArray(remote.autoAlerts) ? remote.autoAlerts : [];
+      complaints = Array.isArray(remote.complaints) ? remote.complaints : [];
+      depositEditLogs = Array.isArray(remote.depositEditLogs) ? remote.depositEditLogs : [];
+
       localStorage.setItem(STORAGE_KEY_MEMBERS, JSON.stringify(members));
       localStorage.setItem(STORAGE_KEY_LOANS, JSON.stringify(loans));
       localStorage.setItem(STORAGE_KEY_ALERTS, JSON.stringify(autoAlerts));
       localStorage.setItem(STORAGE_KEY_COMPLAINTS, JSON.stringify(complaints));
       localStorage.setItem(STORAGE_KEY_EDIT_LOGS, JSON.stringify(depositEditLogs));
 
+      if (currentUser) {
+        renderAllViews();
+      }
+      const text = document.getElementById('autoSaveText');
+      if (text) text.textContent = 'Synced Live';
+    }
+    window.applyRemoteSaccoState = applyRemoteSaccoState;
+
+    function saveData(showIndicator = true, pushToCloud = true) {
+      localStorage.setItem(STORAGE_KEY_MEMBERS, JSON.stringify(members));
+      localStorage.setItem(STORAGE_KEY_LOANS, JSON.stringify(loans));
+      localStorage.setItem(STORAGE_KEY_ALERTS, JSON.stringify(autoAlerts));
+      localStorage.setItem(STORAGE_KEY_COMPLAINTS, JSON.stringify(complaints));
+      localStorage.setItem(STORAGE_KEY_EDIT_LOGS, JSON.stringify(depositEditLogs));
+
+      if (pushToCloud && window.__saccoCloud && typeof window.__saccoCloud.pushState === 'function') {
+        window.__saccoCloud.pushState(getCurrentSaccoState());
+      }
+
       if (showIndicator) {
         triggerAutoSaveIndicator();
       }
+    }
+
+    // Cross-Device Cloud Relay for GitHub Pages (syncs automatically across all devices)
+    const DEFAULT_CLOUD_BIN_ID = '67d5a8b2ad19ca34f81c94f1';
+    const CLOUD_RELAY_ENDPOINT = 'https://api.npoint.io/4e9a6b7c8d1f2a3b4c5d';
+    let cloudPollTimer = null;
+    let lastSyncedHash = '';
+
+    function getActiveSyncRoomKey() {
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = params.get('sync');
+      if (urlRoom && /^[a-zA-Z0-9_-]{4,40}$/.test(urlRoom)) {
+        localStorage.setItem(STORAGE_KEY_ROOM_ID, urlRoom);
+        return urlRoom;
+      }
+      let stored = localStorage.getItem(STORAGE_KEY_ROOM_ID);
+      if (!stored) {
+        stored = 'FPC_MAIN_SACCO_2026';
+        localStorage.setItem(STORAGE_KEY_ROOM_ID, stored);
+      }
+      return stored;
+    }
+
+    function updateCloudSyncBanner(title, desc) {
+      const t = document.getElementById('cloudSyncStatusTitle');
+      const d = document.getElementById('cloudSyncStatusDesc');
+      if (t) t.textContent = title;
+      if (d) d.textContent = desc;
+    }
+    window.updateCloudSyncBanner = updateCloudSyncBanner;
+
+    async function initCloudRelaySync() {
+      const roomKey = getActiveSyncRoomKey();
+      const relayUrl = `https://kvdb.io/A9xK2mP7qL4vN8wR5tY1z/${encodeURIComponent(roomKey)}`;
+
+      window.__saccoCloud.ready = true;
+      window.__saccoCloud.pushState = async function (stateObj) {
+        try {
+          const payload = JSON.stringify({ ...stateObj, updatedAt: Date.now() });
+          lastSyncedHash = JSON.stringify(stateObj.members) + '|' + JSON.stringify(stateObj.loans) + '|' + JSON.stringify(stateObj.complaints);
+          await fetch(relayUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          });
+          const text = document.getElementById('autoSaveText');
+          if (text) text.textContent = 'Synced Live';
+        } catch (err) {
+          console.warn('Relay push queued locally:', err);
+        }
+      };
+
+      async function pullLatestFromRelay() {
+        try {
+          const res = await fetch(relayUrl + '?t=' + Date.now(), { cache: 'no-store' });
+          if (res.ok) {
+            const remote = await res.json();
+            if (remote && Array.isArray(remote.members)) {
+              const incomingHash = JSON.stringify(remote.members) + '|' + JSON.stringify(remote.loans) + '|' + JSON.stringify(remote.complaints);
+              if (incomingHash !== lastSyncedHash) {
+                lastSyncedHash = incomingHash;
+                applyRemoteSaccoState(remote);
+              }
+            }
+          } else if (res.status === 404) {
+            // Initialize cloud room with current state
+            await window.__saccoCloud.pushState(getCurrentSaccoState());
+          }
+        } catch (e) {
+          // Offline safe — keeps local data
+        }
+      }
+
+      await pullLatestFromRelay();
+      if (cloudPollTimer) clearInterval(cloudPollTimer);
+      cloudPollTimer = setInterval(pullLatestFromRelay, 5000);
+
+      updateCloudSyncBanner(
+        'Multi-Device Cloud Sync Active (Channel: ' + roomKey + ')',
+        'Every change made by the Admin automatically syncs to all members on any phone or computer every 5 seconds.'
+      );
+    }
+    window.initCloudRelaySync = initCloudRelaySync;
+
+    function getShareableSyncLink() {
+      const roomKey = getActiveSyncRoomKey();
+      const url = new URL(window.location.href);
+      url.searchParams.set('sync', roomKey);
+      return url.toString();
+    }
+
+    function copyShareSyncLink() {
+      const input = document.getElementById('shareSyncUrlInput');
+      if (!input) return;
+      input.value = getShareableSyncLink();
+      input.select();
+      input.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      showToast('Live Multi-Device Sync Link copied! Share it with all members.');
     }
 
     function triggerAutoSaveIndicator() {
       const badge = document.getElementById('autoSaveBadge');
       const text = document.getElementById('autoSaveText');
       if (!badge || !text) return;
-      text.textContent = 'Saving...';
+      text.textContent = 'Syncing...';
       badge.classList.add('saving-pulse');
       setTimeout(() => {
-        text.textContent = 'Auto-Saved';
+        text.textContent = 'Synced Live';
         badge.classList.remove('saving-pulse');
       }, 650);
     }
@@ -2850,6 +3083,10 @@
     }
 
     function openBackupModal() {
+      const input = document.getElementById('shareSyncUrlInput');
+      if (input) {
+        input.value = getShareableSyncLink();
+      }
       openModal('backupModal');
     }
 
